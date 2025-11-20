@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Click Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .game {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+        }
+        #target {
+            width: 60px;
+            height: 60px;
+            background: red;
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+        }
+        #playArea {
+            width: 100%;
+            height: 300px;
+            background: #d7eaff;
+            border-radius: 12px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #0078ff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005ecc;
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <h2>Simple Click Game</h2>
+        <p>Click the moving red circle as many times as you can in 10 seconds!</p>
+        <button onclick="startGame()">Start Game</button>
+        <h3>Score: <span id="score">0</span></h3>
+
+        <div id="playArea">
+            <div id="target" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 10;
+        let timer;
+        let moveInterval;
+
+        const target = document.getElementById("target");
+        const playArea = document.getElementById("playArea");
+
+        function startGame() {
+            score = 0;
+            timeLeft = 10;
+            document.getElementById("score").textContent = score;
+            target.style.display = "block";
+
+            timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+
+            moveInterval = setInterval(moveTarget, 700);
+            moveTarget();
+        }
+
+        function endGame() {
+            clearInterval(timer);
+            clearInterval(moveInterval);
+            target.style.display = "none";
+            alert("Game Over! Your score: " + score);
+        }
+
+        function moveTarget() {
+            const maxX = playArea.clientWidth - target.clientWidth;
+            const maxY = playArea.clientHeight - target.clientHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            target.style.left = x + "px";
+            target.style.top = y + "px";
+        }
+
+        target.addEventListener("click", () => {
+            score++;
+            document.getElementById("score").textContent = score;
+            moveTarget();
+        });
+    </script>
+</body>
+</html>
